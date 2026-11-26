@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink-50 text-ink-900 font-sans antialiased;
+    background-image: radial-gradient(circle at 10% 10%, rgba(59, 139, 150, 0.1), transparent 40%), radial-gradient(circle at 90% 20%, rgba(136, 196, 203, 0.2), transparent 35%);
+  }
+  * {
+    @apply border-ink-200;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:ring-offset-2 disabled:opacity-60 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-accent-600 text-white hover:bg-accent-700 hover:-translate-y-0.5 active:bg-accent-800 active:scale-[0.98] shadow-soft;
+  }
+  .btn-secondary {
+    @apply btn bg-white/85 backdrop-blur-md text-ink-800 border border-white/60 hover:bg-white hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply btn text-ink-700 hover:bg-white/80 active:scale-[0.98];
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+  .card {
+    @apply rounded-2xl bg-white/85 backdrop-blur-md border border-white/70 shadow-card;
+  }
+  .input {
+    @apply w-full rounded-xl border border-ink-200 bg-white/90 px-3.5 py-2.5 text-base text-ink-900 placeholder:text-ink-400 transition-all focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-100;
+  }
+  .label {
+    @apply block text-sm font-medium text-ink-700 mb-1.5;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  .section {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .glass-navbar {
+    @apply bg-white/70 backdrop-blur-xl border border-white/60 shadow-soft;
+  }
+  .glass-panel {
+    @apply bg-white/75 backdrop-blur-lg border border-white/60 shadow-card;
+  }
+
+  .wellcare-search-ring {
+    animation: wellcare-ring-pulse 1.8s ease-out infinite;
+    transform-origin: center;
+  }
+
+  .wellcare-location-dot {
+    animation: wellcare-dot-pulse 1.8s ease-in-out infinite;
+  }
+
+  .wellcare-facility-marker {
+    animation: wellcare-marker-enter 420ms ease-out both;
+  }
+
+  .wellcare-route-line {
+    stroke-dasharray: 12 10;
+    animation: wellcare-route-flow 900ms linear infinite;
+  }
+
+  .wellcare-nav-map {
+    position: relative;
+    isolation: isolate;
+    background: #101827;
+  }
+
+  .wellcare-nav-map--dark .leaflet-tile-pane {
+    filter: brightness(0.34) saturate(0.7) contrast(1.08);
+  }
+
+  .wellcare-nav-map--dark .leaflet-control-zoom,
+  .wellcare-nav-map--dark .leaflet-control-attribution {
+    filter: brightness(1.8);
+  }
+
+  .wellcare-nav-hud {
+    position: absolute;
+    z-index: 500;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    gap: 1px;
+    max-width: 460px;
+    overflow: hidden;
+    border: 1px solid rgba(125, 211, 252, 0.28);
+    border-radius: 14px;
+    background: rgba(7, 15, 30, 0.86);
+    color: #e0f2fe;
+    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.25);
+    backdrop-filter: blur(12px);
+  }
+
+  .wellcare-nav-hud > div {
+    min-width: 0;
+    flex: 1;
+    padding: 10px 12px;
+    border-right: 1px solid rgba(125, 211, 252, 0.15);
+  }
+
+  .wellcare-nav-hud > div:last-child { border-right: 0; }
+  .wellcare-nav-hud span { display: block; color: #7dd3fc; font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+  .wellcare-nav-hud strong { display: block; margin-top: 3px; color: #f8fafc; font-size: 12px; white-space: nowrap; }
+  .wellcare-nav-hud .wellcare-distance-ready { color: #86efac; }
+
+  .wellcare-route-badge {
+    position: absolute;
+    z-index: 500;
+    top: 14px;
+    right: 14px;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-radius: 999px;
+    background: rgba(5, 46, 22, 0.9);
+    color: #bbf7d0;
+    padding: 8px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+  }
+
+  .wellcare-exploration-line { stroke-dasharray: 5 8; animation: wellcare-exploration-flow 700ms linear infinite; }
+  .wellcare-destination-marker { animation: wellcare-destination-pulse 1.4s ease-in-out infinite; }
+
+  .wellcare-facility-popup .leaflet-popup-content-wrapper {
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(31, 36, 44, 0.18);
+    animation: wellcare-popup-in 140ms ease-out both;
+  }
+
+  .wellcare-facility-popup .leaflet-popup-content { width: min(250px, calc(100vw - 64px)) !important; margin: 14px; }
+  .wellcare-facility-popup .leaflet-popup-close-button { color: #505a68; font-size: 20px; }
+  .wellcare-facility-popup-content .btn { min-height: 44px; }
+}
+
+@keyframes wellcare-ring-pulse {
+  0% { opacity: 0.55; transform: scale(0.94); }
+  100% { opacity: 0.08; transform: scale(1.04); }
+}
+
+@keyframes wellcare-dot-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes wellcare-marker-enter {
+  from { opacity: 0; transform: scale(0.35); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes wellcare-route-flow {
+  to { stroke-dashoffset: -22; }
+}
+
+@keyframes wellcare-exploration-flow { to { stroke-dashoffset: -13; } }
+@keyframes wellcare-destination-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .62; } }
+@keyframes wellcare-popup-in { from { opacity: 0; transform: translateY(4px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wellcare-search-ring,
+  .wellcare-location-dot,
+  .wellcare-facility-marker,
+  .wellcare-route-line {
+    animation: none;
+  }
+  .wellcare-exploration-line,
+  .wellcare-destination-marker,
+  .wellcare-facility-popup .leaflet-popup-content-wrapper {
+    animation: none;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
